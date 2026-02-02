@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encurtador de Links</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <h1>Encurtador</h1>
+    </nav>
+
+    <form id="urlForm">
+        <input class="red" type="text" id="longUrl" placeholder="cole a url aqui" required>
+        <button type="submit">Encurtar</button>
+    </form>
+
+    <div class="resulltado" id="result" style="display: none;"></div>
+
+    <script>
+        const form = document.getElementById('urlForm');
+        const resultDiv = document.getElementById('result');
+
+        // 1. Evento de envio do formulário
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const originalUrl = document.getElementById('longUrl').value;
+
+            try {
+                const response = await fetch('http://localhost:5000/api/shorten', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ originalUrl: originalUrl })
+                });
+
+                const data = await response.json();
+                const finalLink = `http://localhost:5000/${data.shortUrl}`;
+
+                // 2. Mostra a div de resultado e insere o link + botão
+                resultDiv.style.display = "flex";
+                resultDiv.innerHTML = `
+                    <span>Seu link: <a href="${finalLink}" target="_blank" id="generatedLink">${finalLink}</a></span>
+                    <button onclick="copiarLink('${finalLink}')" id="copyBtn">Copiar</button>
+                `;
+
+            } catch (error) {
+                resultDiv.style.display = "flex";
+                resultDiv.innerHTML = "Erro ao conectar com o servidor.";
+            }
+        });
+
+        // 3. Função para copiar o link
+        async function copiarLink(texto) {
+            try {
+                await navigator.clipboard.writeText(texto);
+                const btn = document.getElementById('copyBtn');
+
+                btn.innerText = "Copiado!";
+                btn.style.backgroundColor = "#28a745";
+
+                setTimeout(() => {
+                    btn.innerText = "Copiar";
+                    btn.style.backgroundColor = ""; 
+                }, 2000);
+            } catch (err) {
+                console.error('Erro ao copiar: ', err);
+            }
+        }
+    </script>
+</body>
+
+</html>

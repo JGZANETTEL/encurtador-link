@@ -1,0 +1,74 @@
+*{
+    max-height:100%;
+    max-width:100%; 
+    margin-top:3px;
+}
+
+button{
+  
+    margin-left:40px;
+    scale:130%;
+    border-radius:3px;
+
+
+}
+button:hover{
+      background-color:blue;
+      color:white;
+     transition: 0.3s
+}
+
+
+
+form{
+    display:flex;
+    margin-left:20px;
+margin-top:50px;
+justify-content:center;
+
+    
+}
+
+form input{
+    display:flex;
+    max-height:400px;
+    height:50%;
+    justify-content:center;
+    scale:130%;
+}
+
+h1{
+    display:flex;
+    scale:180%;
+    justify-content:center;
+    margin-top:30px;
+
+}
+
+.resulltado{display:flex;
+    justify-content:center;
+    margin-top:6%;
+    align-items:baseline;
+    border: 3px solid rgba(43, 43, 43, 0.24);
+    max-height:300px;
+    max-width:400px;
+
+    margin-left:480px;
+ background-color: rgba(43, 43, 43, 0.24);
+}
+
+#copyBtn {
+    margin-left: 50px;
+    padding:2px 12px;
+    margin-bottom:3px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    transition: background-color 0.3s;
+}
+
+#copyBtn:hover {
+    background-color: #0056b3;
+}
